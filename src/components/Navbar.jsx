@@ -1,0 +1,108 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, Calendar, Phone } from 'lucide-react';
+import clinicLogo from '../assets/logo/clinic-logo.jpg';
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home', active: true },
+  { label: 'About Doctor', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Why Choose Us', href: '#why-choose-us' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleLinkClick = () => {
+    setMobileOpen(false);
+  };
+
+  return (
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <div className="container navbar__inner">
+        <a href="#home" className="navbar__brand" aria-label="Dr. Sarita's Gynae Clinic Home">
+          <img
+            src={clinicLogo}
+            alt="Dr. Sarita's Gynae Clinic Logo"
+            className="navbar__logo"
+          />
+        </a>
+
+        <nav className="navbar__nav" aria-label="Primary Navigation">
+          <ul className="navbar__list">
+            {NAV_LINKS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={`navbar__link ${item.active ? 'navbar__link--active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="navbar__actions">
+          <a href="tel:+919167070848" className="navbar__phone-pill">
+            <Phone size={15} className="navbar__phone-icon" />
+            <span>091670 70848</span>
+          </a>
+
+          <a href="#appointment" className="btn btn-primary navbar__cta">
+            <Calendar size={16} />
+            <span>Book Appointment</span>
+          </a>
+
+          <button
+            type="button"
+            className="navbar__toggle"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`navbar__mobile ${mobileOpen ? 'navbar__mobile--open' : ''}`}>
+        <ul className="navbar__mobile-list">
+          {NAV_LINKS.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="navbar__mobile-link"
+                onClick={handleLinkClick}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="navbar__mobile-actions">
+          <a href="tel:+919167070848" className="btn btn-outline navbar__mobile-cta">
+            <Phone size={16} />
+            <span>091670 70848</span>
+          </a>
+          <a
+            href="#appointment"
+            className="btn btn-primary navbar__mobile-cta"
+            onClick={handleLinkClick}
+          >
+            <Calendar size={16} />
+            <span>Book Appointment</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
