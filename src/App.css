@@ -25,7 +25,7 @@
 }
 
 .navbar__topbar {
-  background-color: var(--navy);
+  background-color: var(--burgundy);
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.78rem;
   font-weight: 500;
@@ -705,8 +705,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 66% 18%;
+  object-position: 18% 28%;
   border-radius: var(--radius-xl);
+  border: 2px solid rgba(212, 175, 106, 0.45);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1045,30 +1046,36 @@
   border: 1px solid var(--border-burgundy);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s ease,
+    border-color 0.38s ease,
+    background 0.38s ease;
 }
 
 .why-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--burgundy) 0%, var(--navy) 100%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  inset: 0;
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  opacity: 0;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.why-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .why-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-burgundy);
   border-color: var(--burgundy);
 }
 
 .why-card:hover::before {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .why-card__header {
@@ -1092,8 +1099,8 @@
 }
 
 .why-card:hover .why-card__icon {
-  background-color: var(--burgundy);
-  color: #ffffff;
+  background-color: #ffffff;
+  color: var(--burgundy);
   transform: scale(1.1) rotate(-5deg);
 }
 
@@ -1106,7 +1113,7 @@
 }
 
 .why-card:hover .why-card__num {
-  color: rgba(169, 22, 72, 0.45);
+  color: rgba(255, 255, 255, 0.35);
   transform: translateX(-3px);
 }
 
@@ -1114,11 +1121,21 @@
   font-size: 1.18rem;
   margin-bottom: 0.55rem;
   color: var(--navy);
+  transition: color 0.35s ease;
 }
 
 .why-card__desc {
   font-size: 0.93rem;
   color: var(--text-secondary);
+  transition: color 0.35s ease;
+}
+
+.why-card:hover .why-card__title {
+  color: #ffffff;
+}
+
+.why-card:hover .why-card__desc {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* =========================================================
@@ -1129,8 +1146,8 @@
 }
 
 .cta-box {
-  background: linear-gradient(125deg, var(--blush) 0%, #f3dce1 100%);
-  border: 1px solid var(--border-burgundy);
+  background: linear-gradient(125deg, var(--navy) 0%, var(--navy-dark) 60%, #1c3d66 100%);
+  border: 1.5px solid rgba(212, 175, 106, 0.45);
   border-radius: var(--radius-xl);
   padding: clamp(2.25rem, 4.5vw, 3.5rem);
   display: flex;
@@ -1138,6 +1155,7 @@
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
 }
 
 .cta-box__content {
@@ -1150,18 +1168,18 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--burgundy);
+  color: var(--champagne);
   margin-bottom: 0.5rem;
 }
 
 .cta-box__title {
   font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-  color: var(--navy);
+  color: #ffffff;
   margin-bottom: 0.75rem;
 }
 
 .cta-box__desc {
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 1.02rem;
 }
 
@@ -1423,12 +1441,13 @@
 }
 
 /* =========================================================
-   FLOATING CALL & WHATSAPP BUTTONS
+   FLOATING CALL & WHATSAPP BUTTONS (LEFT-CENTER CIRCLES)
    ========================================================= */
 .floating-actions {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 900;
   display: flex;
   flex-direction: column;
@@ -1438,18 +1457,22 @@
 .floating-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.15rem;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
   color: #ffffff;
-  font-weight: 700;
-  font-size: 0.88rem;
   box-shadow: var(--shadow-lg);
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-btn span {
+  display: none;
 }
 
 .floating-btn:hover {
-  transform: translateY(-2px) scale(1.03);
+  transform: scale(1.1);
 }
 
 .floating-btn--call {
@@ -1587,15 +1610,11 @@
   }
 
   .floating-actions {
-    right: 0.9rem;
-    bottom: 0.9rem;
-  }
-
-  .floating-btn span {
-    display: none;
+    left: 0.75rem;
   }
 
   .floating-btn {
-    padding: 0.9rem;
+    width: 46px;
+    height: 46px;
   }
 }

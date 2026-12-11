@@ -66,7 +66,7 @@ export default function Contact() {
                     412207.
                   </address>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`}
+                    href="https://maps.app.goo.gl/FgmJpaAHm8FqPgnE9"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact__directions"

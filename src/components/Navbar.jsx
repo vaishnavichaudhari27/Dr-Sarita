@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Calendar, Phone } from 'lucide-react';
+import { Menu, X, Calendar, Phone, MapPin } from 'lucide-react';
 import clinicLogo from '../assets/logo/clinic-logo.jpg';
 
 const NAV_LINKS = [
@@ -26,6 +26,26 @@ export default function Navbar() {
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <div className="navbar__topbar">
+        <div className="container navbar__topbar-inner">
+          <a
+            href="https://maps.app.goo.gl/FgmJpaAHm8FqPgnE9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar__topbar-item"
+          >
+            <MapPin size={14} />
+            <span>
+              Office No. 101, Wagholi Aarambh Commercial, IVY Estate, Nagar Road, Wagholi, Pune 412207
+            </span>
+          </a>
+          <a href="tel:+919167070848" className="navbar__topbar-item navbar__topbar-phone">
+            <Phone size={14} />
+            <span>091670 70848</span>
+          </a>
+        </div>
+      </div>
+
       <div className="container navbar__inner">
         <a href="#home" className="navbar__brand" aria-label="Dr. Sarita's Gynae Clinic Home">
           <img
@@ -51,11 +71,6 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <a href="tel:+919167070848" className="navbar__phone-pill">
-            <Phone size={15} className="navbar__phone-icon" />
-            <span>091670 70848</span>
-          </a>
-
           <a href="#appointment" className="btn btn-primary navbar__cta">
             <Calendar size={16} />
             <span>Book Appointment</span>

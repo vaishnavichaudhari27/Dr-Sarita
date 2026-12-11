@@ -1,6 +1,6 @@
 import React from 'react';
 import { GraduationCap, HeartHandshake, Stethoscope } from 'lucide-react';
-import doctorPhoto from '../assets/images/dr-sarita-narayan.jpg';
+import doctorAboutPhoto from '../assets/images/dr-sarita-about.jpg';
 
 export default function AboutDoctor() {
   return (
@@ -10,8 +10,8 @@ export default function AboutDoctor() {
           <div className="about__frame">
             <div className="about__frame-border" aria-hidden="true" />
             <img
-              src={doctorPhoto}
-              alt="Dr. Sarita Narayan - M.B.B.S., DGO, Senior Gynaecologist"
+              src={doctorAboutPhoto}
+              alt="Dr. Sarita Narayan - M.B.B.S., DGO, Senior Gynaecologist in her clinic"
               className="about__photo"
             />
             <div className="about__exp-tag">
