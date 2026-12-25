@@ -47,7 +47,7 @@ export default function Footer() {
             <li>
               <Phone size={16} />
               <a href="tel:+9188052 12929">88052 12929</a>/
-              <a href="tel:+919167070848">91670 70848 /</a>
+              <a href="tel:+919167070848">91670 70848 </a>
             </li>
             <li>
               <MessageCircle size={16} />
