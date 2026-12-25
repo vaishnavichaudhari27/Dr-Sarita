@@ -43,6 +43,11 @@ export default function Navbar() {
             <Phone size={14} />
             <span>+88052 12929</span>
           </a>
+
+          <a href="tel:+91670 70848" className="navbar__topbar-item navbar__topbar-phone">
+            <Phone size={14} />
+            <span>+91670 70848</span>
+          </a>
         </div>
       </div>
 
