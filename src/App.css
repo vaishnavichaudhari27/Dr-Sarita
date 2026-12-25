@@ -1618,3 +1618,54 @@
     height: 46px;
   }
 }
+
+/* Topbar Layout */
+.navbar__topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* Address */
+.navbar__address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Both Phone Numbers */
+.navbar__phone-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+/* Individual Phone */
+.navbar__topbar-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 768px) {
+  .navbar__topbar-inner {
+    gap: 10px;
+  }
+
+  .navbar__phone-group {
+    gap: 12px;
+  }
+
+  .navbar__topbar-phone {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+
