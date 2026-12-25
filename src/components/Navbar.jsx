@@ -52,19 +52,19 @@ export default function Navbar() {
           <div className="navbar__phone-group">
 
             <a
-              href="tel:+8805212929"
+              href="tel:8805212929"
               className="navbar__topbar-item navbar__topbar-phone"
             >
               <Phone size={14} />
-              <span>+88052 12929</span>
+              <span>88052 12929</span>
             </a>
 
             <a
-              href="tel:+919167070848"
+              href="tel:9167070848"
               className="navbar__topbar-item navbar__topbar-phone"
             >
               <Phone size={14} />
-              <span>+91 91670 70848</span>
+              <span>91670 70848</span>
             </a>
 
           </div>
