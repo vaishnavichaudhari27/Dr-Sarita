@@ -39,9 +39,9 @@ export default function Navbar() {
               Office No. 101, Wagholi Aarambh Commercial, IVY Estate, Nagar Road, Wagholi, Pune 412207
             </span>
           </a>
-          <a href="tel:+919167070848" className="navbar__topbar-item navbar__topbar-phone">
+          <a href="tel:+88052 12929" className="navbar__topbar-item navbar__topbar-phone">
             <Phone size={14} />
-            <span>091670 70848</span>
+            <span>+88052 12929</span>
           </a>
         </div>
       </div>
