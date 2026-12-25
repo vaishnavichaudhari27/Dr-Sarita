@@ -46,7 +46,8 @@ export default function Footer() {
           <ul className="footer__contact-list">
             <li>
               <Phone size={16} />
-              <a href="tel:+919167070848">091670 70848</a>
+              <a href="tel:+919167070848">91670 70848 /</a>
+              <a href="tel:+9188052 12929">88052 12929</a>
             </li>
             <li>
               <MessageCircle size={16} />
@@ -56,6 +57,14 @@ export default function Footer() {
                 rel="noopener noreferrer"
               >
                 WhatsApp: +91 91670 70848
+              </a>
+
+              <a
+                href="https://wa.me/8805212929"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp: +91 88052 12929
               </a>
             </li>
             <li>
