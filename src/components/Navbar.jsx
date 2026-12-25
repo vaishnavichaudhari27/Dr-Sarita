@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Calendar, Phone, MapPin } from 'lucide-react';
 import clinicLogo from '../assets/logo/clinic-logo.jpg';
@@ -16,7 +17,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+
     window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -26,32 +29,56 @@ export default function Navbar() {
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+
+      {/* Topbar */}
       <div className="navbar__topbar">
         <div className="container navbar__topbar-inner">
+
+          {/* Address */}
           <a
             href="https://maps.app.goo.gl/FgmJpaAHm8FqPgnE9"
             target="_blank"
             rel="noopener noreferrer"
-            className="navbar__topbar-item"
+            className="navbar__topbar-item navbar__address"
           >
             <MapPin size={14} />
             <span>
-              Office No. 101, Wagholi Aarambh Commercial, IVY Estate, Nagar Road, Wagholi, Pune 412207
+              Office No. 101, Wagholi Aarambh Commercial,
+              IVY Estate, Nagar Road, Wagholi, Pune 412207
             </span>
           </a>
-          <a href="tel:+88052 12929" className="navbar__topbar-item navbar__topbar-phone">
-            <Phone size={14} />
-            <span>+88052 12929</span
-              
-            <a href="tel:+91670 70848" className="navbar__topbar-item navbar__topbar-phone">
-            <Phone size={14} />
-            <span>+91670 70848</span>
-          </a>
+
+          {/* Phone Numbers */}
+          <div className="navbar__phone-group">
+
+            <a
+              href="tel:+8805212929"
+              className="navbar__topbar-item navbar__topbar-phone"
+            >
+              <Phone size={14} />
+              <span>+88052 12929</span>
+            </a>
+
+            <a
+              href="tel:+919167070848"
+              className="navbar__topbar-item navbar__topbar-phone"
+            >
+              <Phone size={14} />
+              <span>+91 91670 70848</span>
+            </a>
+
+          </div>
         </div>
       </div>
 
+      {/* Main Navbar */}
       <div className="container navbar__inner">
-        <a href="#home" className="navbar__brand" aria-label="Dr. Sarita's Gynae Clinic Home">
+
+        <a
+          href="#home"
+          className="navbar__brand"
+          aria-label="Dr. Sarita's Gynae Clinic Home"
+        >
           <img
             src={clinicLogo}
             alt="Dr. Sarita's Gynae Clinic Logo"
@@ -65,7 +92,9 @@ export default function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className={`navbar__link ${item.active ? 'navbar__link--active' : ''}`}
+                  className={`navbar__link ${
+                    item.active ? 'navbar__link--active' : ''
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -75,6 +104,7 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+
           <a href="#appointment" className="btn btn-primary navbar__cta">
             <Calendar size={16} />
             <span>Book Appointment</span>
@@ -89,11 +119,16 @@ export default function Navbar() {
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <div className={`navbar__mobile ${mobileOpen ? 'navbar__mobile--open' : ''}`}>
+      <div
+        className={`navbar__mobile ${
+          mobileOpen ? 'navbar__mobile--open' : ''
+        }`}
+      >
         <ul className="navbar__mobile-list">
           {NAV_LINKS.map((item) => (
             <li key={item.href}>
@@ -107,11 +142,17 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+
         <div className="navbar__mobile-actions">
-          <a href="tel:+919167070848" className="btn btn-outline navbar__mobile-cta">
+
+          <a
+            href="tel:+919167070848"
+            className="btn btn-outline navbar__mobile-cta"
+          >
             <Phone size={16} />
             <span>091670 70848</span>
           </a>
+
           <a
             href="#appointment"
             className="btn btn-primary navbar__mobile-cta"
@@ -120,8 +161,10 @@ export default function Navbar() {
             <Calendar size={16} />
             <span>Book Appointment</span>
           </a>
+
         </div>
       </div>
+
     </header>
   );
-}
+}          
